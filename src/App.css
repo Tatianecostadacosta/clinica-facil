@@ -1,0 +1,649 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  /* ── Fundo da página (azul-marinho escuro ao médio) ── */
+  --dark-900: #1a3254;   /* mais escuro — scrollbar track */
+  --dark-800: #1e3a5f;   /* fundo do fundo da página */
+  --dark-700: #224268;   /* não usado diretamente */
+  --dark-600: #2a4f7a;   /* step pendente, bordas internas */
+  --dark-500: #315c8c;   /* scrollbar thumb */
+
+  /* ── Escala de azul vibrante ── */
+  --blue-600: #2563eb;   /* azul escuro — início do gradiente dos botões */
+  --blue-500: #3b82f6;   /* azul médio — borda no foco dos inputs */
+  --blue-400: #60a5fa;   /* azul claro — badges, bordas */
+  --blue-300: #93c5fd;   /* azul mais claro — raramente usado */
+
+  /* ── Cor de destaque principal ── */
+  --accent: #38bdf8;                          /* azul céu vibrante — logo, títulos, números */
+  --accent-dim: rgba(56, 189, 248, 0.15);     /* accent transparente — fundo do nav ativo */
+
+  /* ── Cores de status ── */
+  --success: #10b981;   /* verde — badge confirmado, step concluído */
+  --danger:  #f43f5e;   /* vermelho — badge cancelado, botão admin */
+  --warning: #f59e0b;   /* amarelo — caixa de observações */
+
+  /* ── Textos ── */
+  --text-primary:   #0a1628;   /* azul escuro — títulos e textos principais */
+  --text-secondary: #1e3a5f;   /* azul médio — textos normais */
+  --text-muted:     #4a7090;   /* cinza azulado — placeholders, labels apagados */
+
+  /* ── Bordas ── */
+  --border:      rgba(0, 80, 140, 0.15);   /* borda sutil — padrão de todos os cards */
+  --border-blue: rgba(0, 80, 140, 0.35);   /* borda destacada — hover e foco */
+
+  /* ── Efeito vidro (glassmorphism) ── */
+  --glass:       rgba(255, 255, 255, 0.85);  /* cards brancos sobre fundo cerúleo */
+  --glass-hover: rgba(255, 255, 255, 0.95);  /* cards brancos no hover */
+
+  /* ── Gradientes ── */
+  --gradient-main: linear-gradient(160deg, #00AEEF 0%, #009FD4 50%, #00A8E8 100%);
+  --gradient-card: linear-gradient(145deg, rgba(28,50,140,0.92), rgba(20,40,120,0.95));
+  /* fundo azul-marinho da página inteira */
+
+  --gradient-blue: linear-gradient(135deg, #2563eb, #38bdf8);
+  /* gradiente azul escuro→céu — botões primários e step ativo */
+
+  /* ── Sombras ── */
+  --shadow-blue: 0 0 24px rgba(0, 100, 180, 0.25);   /* brilho azul — card médico selecionado */
+  --shadow-card: 0 4px 20px rgba(0, 80, 140, 0.15);  /* sombra sutil dos cards */
+
+  /* ── Bordas arredondadas ── */
+  --radius:    14px;   /* cards e containers grandes */
+  --radius-sm:  8px;   /* botões, inputs e elementos menores */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gradient-main);   /* fundo azul-marinho em toda a página */
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+/* ─── NAVBAR ─── */
+.navbar {
+  background: rgba(0, 0, 0, 0.92);   /* preto elegante */
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.navbar-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--blue-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;   /* texto com gradiente azul céu → azul */
+  letter-spacing: -0.5px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);   /* branco suave */
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  position: relative;
+}
+
+.nav-btn:hover {
+  color: white;
+  background: rgba(255,255,255,0.1);
+}
+
+.nav-btn.active {
+  color: var(--accent);             /* azul céu quando ativo */
+  background: rgba(56,189,248,0.15);
+}
+
+.nav-btn-admin {
+  color: var(--danger) !important;   /* sempre vermelho para o link Admin */
+}
+
+.nav-btn-admin.active {
+  background: rgba(244, 63, 94, 0.12) !important;   /* fundo vermelho transparente */
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-admin {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(244, 63, 94, 0.15);   /* pílula vermelha "ADMIN" */
+  color: var(--danger);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.navbar-email {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+
+.btn-sair {
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+  font-size: 13px;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+
+.btn-sair:hover {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.15);
+}
+
+/* ─── MAIN ─── */
+.main-content {
+  max-width: 1140px;   /* limita a largura do conteúdo */
+  margin: 0 auto;
+  padding: 36px 24px;
+}
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--gradient-card);   /* vidro translúcido sobre fundo azul */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: var(--border-blue);   /* borda azul destaque no hover */
+}
+
+/* ─── STAT CARDS (números do dashboard) ─── */
+.stat-card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient-blue);   /* linha azul no topo que aparece no hover */
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.stat-card:hover::before { opacity: 1; }
+
+.stat-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--blue-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;   /* número com gradiente azul céu */
+}
+
+.stat-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+}
+
+/* ─── BOTÕES ─── */
+.btn-primary {
+  padding: 11px 26px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--gradient-blue);   /* azul escuro → azul céu */
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);   /* sombra azul embaixo */
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);   /* sobe 1px no hover */
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--glass);   /* translúcido — botão "Voltar" */
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-blue);
+  color: var(--text-primary);
+  background: var(--glass-hover);
+}
+
+/* ─── INPUTS ─── */
+.input, .select, .textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: all 0.2s;
+  colorScheme: light;
+}
+
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--blue-500);
+  background: rgba(59, 130, 246, 0.06);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);   /* anel azul no foco */
+}
+
+.input::placeholder, .textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.select option {
+  background: white;   /* fundo branco nas opções do dropdown */
+  color: var(--text-primary);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  display: block;
+  text-transform: uppercase;   /* NOME DO CAMPO em maiúsculas */
+  letter-spacing: 0.5px;
+}
+
+/* ─── CABEÇALHO DAS PÁGINAS ─── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.2s;
+  padding: 0;
+}
+
+.back-btn:hover { color: var(--text-primary); }
+
+/* ─── BADGES DE STATUS ─── */
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;   /* pílula arredondada */
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge-marcado   { background: rgba(59,130,246,0.15); color: var(--blue-400); border: 1px solid rgba(59,130,246,0.25); }
+.badge-confirmado{ background: rgba(16,185,129,0.15); color: #34d399;         border: 1px solid rgba(16,185,129,0.25); }
+.badge-cancelado { background: rgba(244,63,94,0.15);  color: #fb7185;         border: 1px solid rgba(244,63,94,0.25);  }
+.badge-concluido { background: rgba(148,163,184,0.1); color: var(--text-secondary); border: 1px solid var(--border); }
+
+/* ─── TABELA (painel admin) ─── */
+.table-wrap {
+  background: var(--gradient-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.table-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+thead tr { background: rgba(255,255,255,0.02); }   /* cabeçalho levemente destacado */
+
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+td {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+tr:hover td { background: var(--glass); }   /* linha da tabela destaca no hover */
+
+/* ─── STEPPER (passos do agendamento) ─── */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  transition: all 0.3s;
+}
+
+.step-circle.done    { background: var(--success);       color: white; }   /* verde — passo concluído */
+.step-circle.active  { background: var(--gradient-blue); color: white; box-shadow: 0 0 16px rgba(37,99,235,0.4); }   /* azul com brilho — passo atual */
+.step-circle.pending { background: var(--dark-600);      color: var(--text-muted); }   /* cinza — passo futuro */
+
+.step-label {
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+/* ─── CARDS DE MÉDICO ─── */
+.medico-card {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  background: var(--glass);
+  transition: all 0.2s;
+}
+
+.medico-card:hover {
+  border-color: var(--border-blue);
+  background: var(--glass-hover);
+}
+
+.medico-card.selected {
+  border-color: var(--blue-500);
+  background: rgba(59,130,246,0.1);
+  box-shadow: 0 0 0 1px var(--blue-500), var(--shadow-blue);   /* dupla borda + brilho azul */
+}
+
+/* ─── BOTÕES DE HORÁRIO ─── */
+.horario-btn {
+  padding: 9px 0;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--glass);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.horario-btn:hover:not(:disabled) {
+  border-color: var(--border-blue);
+  color: var(--text-primary);
+}
+
+.horario-btn.selected {
+  background: var(--gradient-blue);   /* azul vibrante quando selecionado */
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+}
+
+.horario-btn:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  background: rgba(244, 63, 94, 0.08);
+  border-color: rgba(244, 63, 94, 0.3);
+  color: #f43f5e;
+}
+
+/* ─── TELA DE LOGIN ─── */
+.login-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-main);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-bg::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+  top: -200px; right: -100px;   /* luz azul no canto superior direito */
+  pointer-events: none;
+}
+
+.login-bg::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+  bottom: -100px; left: -100px;   /* luz ciano no canto inferior esquerdo */
+  pointer-events: none;
+}
+
+.login-card {
+  background: var(--gradient-card);   /* card de vidro centralizado */
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── RESUMO DO AGENDAMENTO (step 3) ─── */
+.summary-box {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);   /* linha separadora entre cada item */
+}
+
+.summary-row:last-child { border-bottom: none; }
+
+.summary-key { font-size: 13px; color: var(--text-muted); }    /* nome do campo — apagado */
+.summary-val { font-size: 13px; font-weight: 500; color: var(--text-primary); }  /* valor — branco */
+
+/* ─── TELA DE SUCESSO ─── */
+.success-screen {
+  text-align: center;
+  padding: 64px 32px;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981, #059669);   /* círculo verde */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 32px rgba(16,185,129,0.35);   /* brilho verde */
+}
+
+/* ─── SCROLLBAR PERSONALIZADA ─── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark-900); }
+::-webkit-scrollbar-thumb { background: var(--dark-500); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue-600); }
+
+/* ─── DIVISOR DE SEÇÃO ─── */
+.section-divider {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);         /* azul céu — título de cada seção */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── ALERTA DE OBSERVAÇÕES ─── */
+.alert-obs {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #fbbf24;   /* amarelo — caixa de observações do agendamento */
+}
+
+/* ─── GRIDS ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr;           gap: 20px; }  /* 2 colunas */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr);    gap: 16px; }  /* 3 colunas — horários */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr);    gap: 16px; }  /* 4 colunas — stats admin */
+
+/* ─── BARRA DE FILTROS (admin) ─── */
+.filter-bar {
+  background: var(--gradient-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;   /* quebra linha em telas menores */
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;   /* label em cima, input embaixo */
+}
+
+/* ─── TOAST ANIMATION ─── */
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.4);
+  cursor: pointer;
+}
