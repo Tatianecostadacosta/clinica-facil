@@ -1,16 +1,67 @@
-# React + Vite
+# 🏥 ClinicaFácil
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Sistema de agendamento médico com painel administrativo completo
 
-Currently, two official plugins are available:
+🔗 **[Ver projeto ao vivo](https://clinica-facil-two.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 📋 Sobre o projeto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O ClinicaFácil é uma aplicação web completa para gestão de clínicas médicas. Pacientes podem agendar consultas de forma simples e intuitiva, enquanto administradores gerenciam toda a operação em um painel dedicado.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Funcionalidades
+
+**Área do Paciente**
+- Cadastro e login de pacientes
+- Agendamento de consultas em 3 etapas (especialidade → data/horário → confirmação)
+- Dashboard com próximas consultas e histórico
+- Cancelamento de consultas
+
+**Painel Administrativo**
+- Gestão de médicos e especialidades
+- Controle de horários por médico
+- Gerenciamento de usuários e perfis
+- Relatórios de agendamentos por status
+- Filtros por data, médico e paciente
+
+---
+
+## 🚀 Tecnologias
+
+- **React** — biblioteca de interface
+- **Vite** — build tool
+- **Supabase** — banco de dados e autenticação
+- **CSS** — estilização customizada
+- **Vercel** — deploy
+
+---
+
+## 🖥️ Como rodar localmente
+
+```bash
+# Clone o repositório
+git clone https://github.com/Tatianecostadacosta/clinica-facil.git
+
+# Entre na pasta
+cd clinica-facil
+
+# Instale as dependências
+npm install
+
+# Configure as variáveis de ambiente
+# Crie um arquivo .env com suas credenciais do Supabase:
+# VITE_SUPABASE_URL=sua_url
+# VITE_SUPABASE_ANON_KEY=sua_chave
+
+# Rode o projeto
+npm run dev
+```
+
+---
+
+## 👩‍💻 Autora
+
+Feito por **Tatiane Costa** — [GitHub](https://github.com/Tatianecostadacosta)
